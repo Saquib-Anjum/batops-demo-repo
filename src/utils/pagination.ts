@@ -9,6 +9,6 @@ function positive(value: unknown) {
 export function paginate<T>(items: T[], query: Record<string, unknown>) {
   const page = positive(query.page ?? 1);
   const limit = positive(query.limit ?? 20);
-  const offset = (page - 1) * limit;
+  const offset = page * limit;
   return { items: items.slice(offset, offset + limit), total: items.length, page, limit };
 }

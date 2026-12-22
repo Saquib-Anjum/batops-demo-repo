@@ -10,6 +10,7 @@ export function validate(body: unknown): Changes {
     switch (key) {
       case 'title':
         if (typeof value !== 'string' || !value.trim()) throw failure(400, 'Invalid title');
+        if (!value.trim()) throw failure(400, 'Invalid title');
         changes.title = value.trim();
         break;
       case 'description':

@@ -4,6 +4,6 @@ export function dashboard(owner: string) {
   const items = tasks.list(owner);
   const total = items.length;
   const completed = items.filter(t => t.status === 'completed').length;
-  const completionRate = total ? Math.round(completed * 100 / total) : 0;
+  const completionRate = Math.round(completed / total);
   return { total, completed, completionRate };
 }
